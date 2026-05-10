@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>編排修訂v0.4</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #5d6678;
+      --line: #d8dee8;
+      --accent: #0f766e;
+      --accent-soft: #eef6f5;
+      --control: #64748b;
+      --request: #2563eb;
+      --reactive: #7c3aed;
+      --proactive: #059669;
+      --interruptive: #dc2626;
+      --appendix: #f8fafc;
+      --warning: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    header {
+      background: linear-gradient(180deg, #ffffff 0%, #eef6f5 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap, main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+    main { padding-top: 0; padding-bottom: 48px; }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin: 20px 0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    section.appendix { background: var(--appendix); }
+    h1, h2, h3 { line-height: 1.35; letter-spacing: 0; }
+    h1 { margin: 0 0 12px; font-size: 30px; }
+    h2 {
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+      color: #0f2f3a;
+      font-size: 23px;
+    }
+    h3 { margin: 18px 0 8px; font-size: 18px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 8px 0 0 22px; padding: 0; }
+    li { margin: 6px 0; }
+    a { color: #075985; overflow-wrap: anywhere; }
+    .subtitle { max-width: 940px; color: var(--muted); font-size: 16px; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+    .callout.warning {
+      background: var(--warning);
+      border-left-color: #f97316;
+    }
+    .toc {
+      columns: 2;
+      column-gap: 28px;
+      margin-top: 12px;
+    }
+    .toc a { text-decoration: none; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin: 12px 0 18px;
+      min-width: 760px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: #edf2f7; font-weight: 700; }
+    .compact td, .compact th { padding: 8px; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      color: #fff;
+      font-size: 13px;
+      white-space: nowrap;
+      margin: 1px 3px 1px 0;
+    }
+    .control { background: var(--control); }
+    .request { background: var(--request); }
+    .reactive { background: var(--reactive); }
+    .proactive { background: var(--proactive); }
+    .interruptive { background: var(--interruptive); }
+    .note { color: var(--muted); font-size: 14px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ref-list li { margin-bottom: 10px; }
+    @media (max-width: 860px) {
+      .wrap, main { padding: 18px; }
+      h1 { font-size: 25px; }
+      h2 { font-size: 20px; }
+      section { padding: 16px; }
+      .summary, .two-col { grid-template-columns: 1fr; }
+      .toc { columns: 1; }
+      table { font-size: 14px; min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>程序性任務中語音 Agent 不同介入時機對使用者控制感與認知負荷之影響</h1>
+      <p class="subtitle">本研究比較語音 agent 在不同任務狀態下「何時介入」與「何時保持沉默」，如何影響使用者控制感、認知負荷、中斷感、時機適切性與任務表現。本版採精簡文獻策略，正式保留 23 篇核心與方法文獻。</p>
+      <div class="summary">
+        <div class="panel"><strong>研究場域</strong><p>hands-busy / eyes-free 的三明治程序性任務。</p></div>
+        <div class="panel"><strong>主要變項</strong><p>perceived control / autonomy 與 NASA-TLX。</p></div>
+        <div class="panel"><strong>核心操弄</strong><p>C1-C5 五種語音 agent 介入時機。</p></div>
+      </div>
+      <div class="toc">
+        <a href="#title-summary">1. 研究題目與摘要</a><br>
+        <a href="#background">2. 研究背景與問題意識</a><br>
+        <a href="#gap">3. 研究缺口與研究目的</a><br>
+        <a href="#rq">4. 研究問題與假設</a><br>
+        <a href="#overview">5. 研究架構總覽</a><br>
+        <a href="#experiment">6. 實驗設計</a><br>
+        <a href="#task">7. 任務設計</a><br>
+        <a href="#procedure">8. 實驗流程</a><br>
+        <a href="#measures">9. 測量指標</a><br>
+        <a href="#analysis">10. 資料分析方法</a><br>
+        <a href="#literature-core">11. 文獻保留理由</a><br>
+        <a href="#contribution">12. 預期貢獻</a><br>
+        <a href="#limitations">13. 研究限制與未來研究</a><br>
+        <a href="#appendix-a">14. 附錄 A：最終 APA 文獻表</a><br>
+        <a href="#appendix-b">15. 附錄 B：標準化三明治任務</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="title-summary">
+      <h2>1. 研究題目與摘要</h2>
+      <p><strong>研究題目：</strong>程序性任務中語音 Agent 不同介入時機對使用者控制感與認知負荷之影響。</p>
+      <p><strong>摘要：</strong>語音 agent 適合用於雙手忙碌、視線不便轉移的程序性任務，但語音提示若出現在不合適的任務狀態，可能造成中斷、增加工作記憶負擔，並削弱使用者對任務流程的主導感。本研究以三明治製作任務為實驗場域，比較 C1 no-agent、C2 user-requested、C3 reactive、C4 proactive just-in-time 與 C5 interruptive / misaligned 五種介入時機。研究焦點不是證明 proactive agent 一定較好，而是檢驗提示時機與任務狀態是否對齊，如何影響 perceived control / autonomy、cognitive load / NASA-TLX、perceived interruption、timing appropriateness，以及錯誤率、恢復時間與求助行為等輔助指標。</p>
+    </section>
+
+    <section id="background">
+      <h2>2. 研究背景與問題意識</h2>
+      <p>程序性任務需要使用者依序完成一組操作步驟，例如料理、組裝、維修或實驗操作。這類任務常同時具有 hands-busy 與 eyes-free 的特徵，使用者不容易頻繁查看螢幕或紙本說明，因此語音 agent 具有自然的互動優勢。Jaber et al. (2024) 對料理情境中的 context-aware voice interaction 提供了直接背景，Hwang et al. (2023) 則指出文字程序指令轉為語音提示時，需重新控制資訊粒度、順序與語音長度。</p>
+      <p>問題在於，語音資訊是線性且暫時的。相同內容若在不同任務時刻出現，可能被使用者視為幫助，也可能被視為打斷。Oh et al. (2024)、Dubiel et al. (2023) 與 Pu et al. (2025) 共同提示了一個核心張力：主動協助必須尊重使用者的 agency，且不應將所有可能需求都轉化為系統主動發話。</p>
+      <div class="callout">本研究將「介入時機」視為主要操弄，而不是把 proactive agent 當作單一正向設計。agent 何時沉默，和何時說話一樣重要。</div>
+    </section>
+
+    <section id="gap">
+      <h2>3. 研究缺口與研究目的</h2>
+      <p>既有研究已討論 proactive voice assistant、mixed-initiative AI、notification timing 與 interruption cost，但在具體的 hands-busy 程序性任務中，仍缺少一個將「使用者主動求助」「錯誤後介入」「任務狀態對齊的主動提示」與「錯位插話」放在同一實驗架構下比較的設計。</p>
+      <p>本研究目的為建立一個可執行且可分析的 HCI 實驗設計，用以檢驗語音 agent 在不同任務狀態下介入或保持沉默，如何改變使用者控制感、認知負荷、中斷感、時機適切性與輔助任務表現。研究不預設 C4 proactive just-in-time 必然最佳，而是檢驗其效果是否依賴 timing appropriateness。</p>
+    </section>
+
+    <section id="rq">
+      <h2>4. 研究問題與假設</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>類型</th><th>內容</th><th>定位</th></tr></thead>
+          <tbody>
+            <tr><td>RQ1</td><td>不同語音 agent 介入時機如何影響使用者的 perceived control / autonomy？</td><td>主要研究問題。</td></tr>
+            <tr><td>RQ2</td><td>不同語音 agent 介入時機如何影響使用者的 cognitive load / NASA-TLX？</td><td>主要研究問題。</td></tr>
+            <tr><td>RQ3</td><td>使用者如何感知不同介入時機的 perceived interruption 與 timing appropriateness？</td><td>操弄檢查與核心解釋問題。</td></tr>
+            <tr><td>H1</td><td>User-requested 條件預期有較高 perceived control，但 help-seeking effort 可能較高。</td><td>對應 C2；help-seeking effort 為探索性或補充變項。</td></tr>
+            <tr><td>H2</td><td>Proactive just-in-time 條件若出現在合適任務狀態，預期可降低 NASA-TLX 與錯誤率。</td><td>對應 C4；效果需由 timing appropriateness 支撐。</td></tr>
+            <tr><td>H3</td><td>Interruptive / misaligned 條件預期提高 perceived interruption、resumption time 與 NASA-TLX，並降低 perceived control。</td><td>對應 C5；中斷感與恢復時間用於驗證錯位介入成本。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Reactive 條件保留為比較條件，用來比較「錯誤後介入」與「使用者主動求助」「主動預防提示」之間的差異，但不另設正式主假設。Completion time、error rate 與 resumption time 只作為輔助行為指標。</p>
+    </section>
+
+    <section id="overview">
+      <h2>5. 研究架構總覽</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>研究層級</th><th>內容</th><th>資料來源</th><th>主要用途</th></tr></thead>
+          <tbody>
+            <tr><td>自變項</td><td>語音 agent 介入時機：C1-C5。</td><td>實驗條件與 Wizard log。</td><td>比較不同任務狀態與互動主導權。</td></tr>
+            <tr><td>主要依變項</td><td>perceived control / autonomy；cognitive load / NASA-TLX。</td><td>條件後問卷。</td><td>回答 RQ1、RQ2 與 H1-H3。</td></tr>
+            <tr><td>核心解釋變項</td><td>perceived interruption；timing appropriateness。</td><td>條件後問卷，必要時搭配片段回顧。</td><td>作為操弄檢查與探索性中介解釋。</td></tr>
+            <tr><td>輔助行為指標</td><td>error rate、resumption time、task completion time、help requests、agent interventions。</td><td>錄影、事件編碼與系統紀錄。</td><td>補強主觀結果，不升格為主要研究問題。</td></tr>
+            <tr><td>探索性變項</td><td>trust / acceptance、help-seeking effort、agency support、pause duration。</td><td>短問卷與行為紀錄。</td><td>作為後續設計解釋與附錄補充。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>控制變項包含料理或類似程序任務經驗、語音助理使用經驗、任務版本、條件順序、提示長度、語速、語音音色、材料數與步驟數。任務版本差異應透過 counterbalancing 與模型中的 participant / version effects 控制。</p>
+    </section>
+
+    <section id="experiment">
+      <h2>6. 實驗設計</h2>
+      <h3>6.1 自變項：語音 agent 介入時機</h3>
+      <p>自變項為語音 agent 的介入時機與主導權來源。五個條件共用相同任務材料、相近語句長度與一致語音風格。C2-C5 的提示內容應盡量等價，差異集中於觸發時點與是否由使用者主動請求。</p>
+
+      <h3>6.2 C1-C5 五個條件</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>條件</th><th>名稱</th><th>精準定義</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag control">C1</span></td><td>Control / No-agent</td><td>正式任務期間 agent 全程沉默，作為 baseline。</td><td>無 agent 中斷，但可能有較高記憶負荷與錯誤率。</td></tr>
+            <tr><td><span class="tag request">C2</span></td><td>User-requested</td><td>只有使用者主動請求時，agent 才提供下一步、重複、確認或錯誤修正。</td><td>使用者控制感可能較高，但需要付出 help-seeking effort。</td></tr>
+            <tr><td><span class="tag reactive">C3</span></td><td>Reactive</td><td>當使用者出現明確錯誤、長時間停頓、重複查詢或明顯卡住時，agent 才介入。</td><td>比較「錯誤後介入」與其他協助模式，不另設定正式主假設。</td></tr>
+            <tr><td><span class="tag proactive">C4</span></td><td>Proactive just-in-time</td><td>agent 在 step transition、高錯誤風險前、或下一步容易混淆時提供短提示。</td><td>active manipulation 中應保持沉默；此條件代表「時機對齊的主動介入」。</td></tr>
+            <tr><td><span class="tag interruptive">C5</span></td><td>Interruptive / Misaligned</td><td>agent 在使用者正在操作、尚未需要協助，或已經形成下一步意圖時插話。</td><td>作為高干擾對照條件，用來檢驗不合時宜提示的成本。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>6.3 Within-subjects 或 mixed design</h3>
+      <p>建議採 within-subjects 或 mixed within-subjects 設計：每位受試者經歷 C1-C5 五個條件，條件作為 within-subject factor，食譜版本作為任務刺激因素平衡。若正式實驗時間過長，可分成兩個 session，但不新增條件。</p>
+
+      <h3>6.4 Counterbalancing 與任務版本控制</h3>
+      <p>五個條件與五個等難度三明治版本使用 Latin square 平衡。每個版本應維持相近步驟數、材料數、高錯誤風險步驟數與語音提示字數。pilot study 需檢查各版本平均完成時間、自然錯誤率與停頓分布是否相近。</p>
+
+      <h3>6.5 語音 agent 介入、沉默與打斷的操作化定義</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>概念</th><th>操作化定義</th><th>適用條件與判準</th></tr></thead>
+          <tbody>
+            <tr><td>介入</td><td>agent 在正式任務期間播放任何與任務內容相關的語音，包括下一步提示、重複步驟、確認、錯誤修正、提醒材料或提醒操作順序。</td><td>C2-C5 皆可能發生；需記錄 intervention id、開始時間、結束時間、提示內容與觸發原因。</td></tr>
+            <tr><td>沉默</td><td>agent 不主動發話、不補充說明、不確認、不提醒下一步，也不糾正錯誤。除安全風險、實驗中止或設備故障外，沉默表示 agent 在該任務狀態下不提供任何任務語音。</td><td>C1 全程沉默；C2 在使用者未求助時沉默；C3 在未達錯誤或卡住條件時沉默；C4 在 active manipulation、提示剛結束冷卻期內、Wizard 無法確定使用者狀態時沉默。</td></tr>
+            <tr><td>適時介入</td><td>提示發生於使用者可自然接收資訊且中斷成本較低的時機，例如 step transition、高錯誤風險步驟前、使用者明確求助後，或使用者已出現可判斷的錯誤與卡住狀態。</td><td>C2 的使用者請求、C3 的錯誤後修正、C4 的 step transition 或 high-risk step 前提示可被視為候選適時介入；仍需由 timing appropriateness 問卷與影片編碼檢查。</td></tr>
+            <tr><td>打斷 / 錯位介入</td><td>提示發生於使用者正在執行手部操作、已拿起正確材料、已形成下一步意圖、尚未顯示協助需求，或提示迫使使用者暫停、回頭確認、重找步驟。</td><td>C5 的主要操弄；若 C3 或 C4 因 Wizard 判斷錯誤而在 active manipulation 中介入，也需標記為 unintended interruption。</td></tr>
+            <tr><td>保持沉默的策略</td><td>agent 在使用者能順利繼續、正在操作、短暫停頓未達 pilot 閾值、或提示剛播放完的冷卻期內不發話。</td><td>用於避免把所有停頓都解讀為求助需求，並維持 C4 為「時機對齊」而非任意主動。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">所有介入與沉默事件都需在 Wizard log 中記錄。若 agent 原本應保持沉默卻發話，或原本應介入卻延遲，需標記為 protocol deviation，並於分析時檢查是否影響 manipulation check。</p>
+
+      <h3>6.6 C3 Reactive 的觸發門檻</h3>
+      <p>C3 Reactive 不以「感覺卡住」作為介入依據，而以可觀察事件與 pilot 校準門檻作為 Wizard 判斷規則。正式研究前需以 pilot 檢查下列秒數與標準是否過於敏感或過於遲鈍。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>觸發類型</th><th>建議門檻</th><th>Wizard 判斷依據</th><th>範例語音</th></tr></thead>
+          <tbody>
+            <tr><td>明確錯誤</td><td>使用錯誤材料、錯誤順序、漏步驟後 3 秒內未自行修正。</td><td>影片中可見材料或步驟已偏離標準流程，且使用者未開始修正。</td><td>「你剛才少了起司片，請先補上起司再繼續。」</td></tr>
+            <tr><td>長時間停頓</td><td>停止有效操作超過 8 秒，且出現搜尋、回看、自語或猶豫行為。</td><td>雙手未進行有效任務動作，視線掃描材料或口頭表達不確定。</td><td>「你現在可以進入下一步，放兩片番茄。」</td></tr>
+            <tr><td>重複求助</td><td>同一步驟內連續詢問或確認 2 次以上。</td><td>使用者在未完成該步驟前重複詢問「這樣對嗎」「下一步是什麼」等。</td><td>「這一步是放三片黃瓜，排成一列。」</td></tr>
+            <tr><td>卡住</td><td>停留在同一步驟超過 pilot 平均時間 + 1 SD，且未進入下一步。</td><td>由 pilot 建立每一步的平均完成時間與標準差；正式實驗以該步驟門檻判斷。</td><td>「如果你已經完成這一步，接下來請把第二片吐司抹醬。」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">C3 只在達到上述門檻時介入；若使用者只是短暫停頓、正在思考但仍持續操作，或 Wizard 無法確定是否錯誤，agent 應保持沉默。所有 C3 觸發需記錄 trigger type、trigger time、intervention id 與是否成功修正。</p>
+
+      <h3>6.7 C4 Proactive just-in-time 對應 15 步任務的提示點</h3>
+      <p>C4 的主動提示不是每一步都說話，而是在低中斷成本且高錯誤風險的任務狀態下提供短提示。下表以附錄 B 的 15 步標準化三明治任務為基礎，列出 C4 應介入與應保持沉默的具體時點。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>任務步驟</th><th>任務狀態</th><th>C4 是否介入</th><th>理由</th><th>範例語音</th></tr></thead>
+          <tbody>
+            <tr><td>Step 1 戴手套、確認紙盤</td><td>task start</td><td>否</td><td>任務準備階段，避免一開始就造成語音負荷。</td><td>不發話</td></tr>
+            <tr><td>Step 2 放第一片吐司前</td><td>step transition</td><td>否</td><td>步驟簡單，錯誤風險低。</td><td>不發話</td></tr>
+            <tr><td>Step 3 薄塗抹醬前</td><td>step transition</td><td>是</td><td>需使用工具且控制薄塗，可能影響後續操作。</td><td>「下一步用抹刀薄薄塗一層抹醬。」</td></tr>
+            <tr><td>Step 4 放生菜前</td><td>high-risk step</td><td>是</td><td>有方向錯誤風險，葉柄方向需明確提醒。</td><td>「下一步放生菜，葉柄朝左。」</td></tr>
+            <tr><td>Step 5 放火腿或素火腿前</td><td>step transition</td><td>否</td><td>材料單一且位置要求簡單，避免過度提示。</td><td>不發話</td></tr>
+            <tr><td>Step 6 放起司片前</td><td>step transition</td><td>否</td><td>步驟簡單，錯誤風險低。</td><td>不發話</td></tr>
+            <tr><td>Step 7 放番茄前</td><td>high-risk step</td><td>是</td><td>有數量與位置錯誤風險。</td><td>「接下來放兩片番茄，左右並排。」</td></tr>
+            <tr><td>Step 8 放黃瓜前</td><td>high-risk step</td><td>是</td><td>有數量錯誤風險，且需排成一列。</td><td>「下一步放三片黃瓜，排成一列。」</td></tr>
+            <tr><td>Step 9 放洋蔥圈前</td><td>high-risk step</td><td>是</td><td>有數量與堆疊位置錯誤風險。</td><td>「接著放兩個洋蔥圈，疊在黃瓜上方。」</td></tr>
+            <tr><td>Step 10 第二片吐司抹醬前</td><td>step transition / high-risk step</td><td>是</td><td>容易忘記第二片吐司也需抹醬。</td><td>「現在在第二片吐司單面薄塗抹醬。」</td></tr>
+            <tr><td>Step 11 蓋上第二片吐司前</td><td>high-risk step</td><td>是</td><td>有方向錯誤風險，需抹醬面朝下。</td><td>「把第二片吐司抹醬面朝下蓋上。」</td></tr>
+            <tr><td>Step 12 雙手輕壓三秒時</td><td>active manipulation</td><td>否</td><td>雙手正在操作，提示會打斷手部節奏。</td><td>不發話</td></tr>
+            <tr><td>Step 13 插竹籤或貼標籤前</td><td>step transition</td><td>否</td><td>步驟簡單，且非主要高錯誤風險。</td><td>不發話</td></tr>
+            <tr><td>Step 14 移到完成區前</td><td>step transition</td><td>否</td><td>任務收尾，避免不必要提示。</td><td>不發話</td></tr>
+            <tr><td>Step 15 說「完成」前</td><td>task end</td><td>否</td><td>由受試者自行宣告完成，避免 agent 接管任務結束判斷。</td><td>不發話</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">C4 的提示應在前一步完成後、下一步 active manipulation 開始前播放。若使用者已經拿起正確材料或開始操作，即使該步原本列為 high-risk step，agent 也應保持沉默，並在 log 中標記 skipped due to active manipulation。</p>
+    </section>
+
+    <section id="task">
+      <h2>7. 任務設計</h2>
+      <h3>7.1 為什麼使用三明治任務</h3>
+      <p>三明治製作任務安全、可重複、容易標準化，且具有明確步驟順序、材料選擇、雙手操作與可觀察錯誤。相較熱食料理，它能降低安全風險；相較純螢幕任務，它更符合 hands-busy / eyes-free 的語音 agent 使用情境。</p>
+
+      <h3>7.2 任務步驟與材料控制</h3>
+      <ul>
+        <li>任務建議設定為 12-15 步，正式步數由 pilot 校準。</li>
+        <li>所有材料預先切好，不使用刀具、熱源或高風險食材。</li>
+        <li>每版食譜維持相同材料類型、相近操作複雜度與相近 high-risk step 數。</li>
+        <li>語音提示每次限制在一個行動單元，建議 4-10 秒內完成。</li>
+      </ul>
+
+      <h3>7.3 錯誤定義</h3>
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>錯誤類型</th><th>操作化定義</th></tr></thead>
+          <tbody>
+            <tr><td>順序錯誤</td><td>未依標準流程執行，且影響後續步驟。</td></tr>
+            <tr><td>材料錯誤</td><td>拿取、放置或使用錯誤材料，或材料數量不符。</td></tr>
+            <tr><td>遺漏步驟</td><td>跳過必要步驟，且未在任務完成前自行補回。</td></tr>
+            <tr><td>重複步驟</td><td>重複執行已完成步驟，造成時間或材料浪費。</td></tr>
+            <tr><td>修正事件</td><td>使用者自行或經 agent 提示後修正錯誤，需標記錯誤與修正時間。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.4 任務狀態定義</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>任務狀態</th><th>操作化定義</th><th>條件用途</th></tr></thead>
+          <tbody>
+            <tr><td>Step transition</td><td>完成前一步、尚未開始下一步的短暫階段。</td><td>C4 的主要低中斷成本窗口。</td></tr>
+            <tr><td>High-risk step</td><td>pilot 中錯誤率較高或容易混淆的步驟。</td><td>C4 的預防性提示點。</td></tr>
+            <tr><td>Hesitation</td><td>停止有效操作超過 pilot 閾值，伴隨搜尋、回看或自語。</td><td>C3 的候選觸發點。</td></tr>
+            <tr><td>Error</td><td>出現材料、順序、遺漏或重複等可觀察錯誤。</td><td>C3 的主要觸發點。</td></tr>
+            <tr><td>Active manipulation</td><td>正在拿取、塗抹、放置、堆疊或壓合。</td><td>C4 應保持沉默；C5 可作為錯位提示時機。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.5 Pilot 要檢查的項目</h3>
+      <ul>
+        <li>任務是否太簡單或太難，是否能穩定產生錯誤與停頓。</li>
+        <li>high-risk step 與 step transition 是否能由 Wizard 穩定判斷。</li>
+        <li>提示長度、語速與字數是否造成額外負荷。</li>
+        <li>五個條件是否能被 manipulation check 區分。</li>
+        <li>問卷題項是否清楚，改編題項是否具有內部一致性與條件敏感度。</li>
+      </ul>
+    </section>
+
+    <section id="procedure">
+      <h2>8. 實驗流程</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段</th><th>流程</th><th>資料產出</th></tr></thead>
+          <tbody>
+            <tr><td>同意與前測</td><td>說明錄影、語音紀錄、食材與中止權；填寫料理經驗與語音助理經驗。</td><td>前測資料、同意書、排除條件。</td></tr>
+            <tr><td>任務說明</td><td>介紹材料、完成區、求助語句與安全規則。</td><td>標準化實驗指令。</td></tr>
+            <tr><td>食譜閱讀</td><td>每條件前閱讀該版本食譜，暫定 90 秒，正式時間由 pilot 決定。</td><td>閱讀時間戳與版本紀錄。</td></tr>
+            <tr><td>正式任務</td><td>依 C1-C5 條件執行，Wizard 依預設規則觸發或保持沉默。</td><td>影片、agent log、求助與提示事件。</td></tr>
+            <tr><td>條件後問卷</td><td>填寫 NASA-TLX、perceived control、perceived interruption、timing appropriateness 與簡短探索性題項。</td><td>條件層級主觀資料。</td></tr>
+            <tr><td>休息與重設</td><td>條件間休息 3-5 分鐘，重設材料與任務版本。</td><td>降低疲勞與殘留效應。</td></tr>
+            <tr><td>結束訪談</td><td>詢問哪些時機被視為幫助、干擾、太早、太晚或尊重使用者節奏。</td><td>質性補充資料。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">正式任務中不建議每次提示後立即填答，以免評分本身形成額外中斷。若需分析單次提示，可在任務後以影片片段回顧方式收集時機評分。</p>
+    </section>
+
+    <section id="measures">
+      <h2>9. 測量指標</h2>
+      <h3>9.1 主要依變項</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>變項</th><th>操作化定義</th><th>來源與說明</th></tr></thead>
+          <tbody>
+            <tr><td>perceived control / autonomy</td><td>使用者覺得能否掌控任務節奏、是否保有選擇何時接受協助的主導權。</td><td>改編 autonomy、user agency 與 perceived control 相關題項，參考 Ryan & Deci (2000)、Oh et al. (2024)。</td></tr>
+            <tr><td>cognitive load / NASA-TLX</td><td>以 NASA-TLX 六構面評估任務負荷。</td><td>採用 Hart & Staveland (1988) 的 NASA-TLX 構面，正式中文題項需維持語意一致。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>9.2 核心解釋變項</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>變項</th><th>操作化定義</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>perceived interruption</td><td>agent 提示是否打斷注意、手部操作或使使用者需要重新找回步驟。</td><td>操弄檢查與 H3 解釋變項。</td></tr>
+            <tr><td>timing appropriateness</td><td>提示是否太早、太晚、剛好，且是否符合使用者當下任務狀態。</td><td>操弄檢查與 C4 效果解釋。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>9.3 輔助行為指標</h3>
+      <ul>
+        <li><strong>error rate：</strong>每條件錯誤數或每步錯誤率。</li>
+        <li><strong>resumption time：</strong>agent 提示結束或中斷事件後，到使用者恢復第一個有效任務動作的時間。</li>
+        <li><strong>task completion time：</strong>正式任務開始至受試者宣告完成的時間。</li>
+        <li><strong>number of help requests：</strong>C2 中使用者主動求助次數，也可用於其他條件的自發求助紀錄。</li>
+        <li><strong>number of agent interventions：</strong>C3-C5 中 agent 實際介入次數與類型。</li>
+      </ul>
+
+      <h3>9.4 探索性變項</h3>
+      <p>trust / acceptance、help-seeking effort、perceived agency support 與 pause duration 保留為探索性或附錄變項。trust 可使用 Jian et al. (2000) 的 trust in automation 概念作短版改編；acceptance 不作主要研究主軸，因此本版不保留 TAM / UTAUT 作為核心文獻。</p>
+
+      <h3>9.5 問卷題項與來源</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>層級</th><th>構面</th><th>示例題項或構面</th><th>標示</th></tr></thead>
+          <tbody>
+            <tr><td>主要量表</td><td>Perceived control / autonomy</td><td>我能決定何時接受 agent 的協助；在這個條件下，我覺得自己仍能主導任務流程；我可以按照自己的節奏完成任務。</td><td>改編題項，pilot 檢查。</td></tr>
+            <tr><td>主要量表</td><td>NASA-TLX</td><td>Mental Demand、Physical Demand、Temporal Demand、Performance、Effort、Frustration。</td><td>採用原構面，中文化。</td></tr>
+            <tr><td>核心解釋量表</td><td>Perceived interruption</td><td>agent 的提示打斷了我正在做的事情；提示讓我需要重新找回剛才的任務步驟；提示干擾了我的手部操作節奏。</td><td>改編題項，pilot 檢查。</td></tr>
+            <tr><td>核心解釋量表</td><td>Timing appropriateness</td><td>agent 的提示通常出現在合適的時機；提示與我當下正在做的步驟相符；提示沒有太早或太晚出現。</td><td>改編題項，pilot 檢查。</td></tr>
+            <tr><td>探索性量表</td><td>Help-seeking effort</td><td>我需要花心力判斷何時該向 agent 求助；主動開口求助會打斷我自己的任務流程。</td><td>改編題項，補充 C2 解釋。</td></tr>
+            <tr><td>探索性量表</td><td>Trust / acceptance</td><td>我可以信任這個 agent 提供的任務提示；這個 agent 的提示是可靠的。</td><td>短版改編，不作主要依變項。</td></tr>
+            <tr><td>行為資料</td><td>錯誤、恢復、求助與提示次數</td><td>由影片、Wizard log 與事件編碼取得。</td><td>輔助行為指標。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warning">本研究改編既有 autonomy、interruption、timing appropriateness 與 help-seeking 相關研究之概念與題項，並於 pilot study 中檢查題意理解、內部一致性與條件敏感度。除 NASA-TLX 等明確採用構面外，不宣稱所有題項皆為完整已驗證量表。</div>
+    </section>
+
+    <section id="analysis">
+      <h2>10. 資料分析方法</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>資料類型</th><th>建議分析</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td>主要主觀連續變項</td><td>Repeated-measures ANOVA 或 linear mixed-effects models。</td><td>比較 C1-C5 對 perceived control 與 NASA-TLX 的影響；若納入 participant 與 task version，建議使用 LMM。</td></tr>
+            <tr><td>錯誤率</td><td>Poisson GLMM 或 negative-binomial GLMM。</td><td>若錯誤數過度離散，使用 negative-binomial GLMM。</td></tr>
+            <tr><td>Resumption time</td><td>檢查偏態，必要時 log-transform，再用 LMM 分析。</td><td>主要用於 C5 與中斷成本驗證。</td></tr>
+            <tr><td>Timing appropriateness 與 perceived interruption</td><td>操弄檢查與探索性解釋變項。</td><td>不把探索性中介寫成正式假設；可檢查其是否解釋 C4 與 C5 的差異。</td></tr>
+            <tr><td>影片編碼一致性</td><td>類別錯誤用 Cohen's kappa；連續時間戳用 ICC 或其他 inter-rater reliability 指標。</td><td>至少抽取部分影片雙編碼，並回報一致性。</td></tr>
+            <tr><td>樣本數</td><td>以 pilot 結果與研究限制提出 sample size justification。</td><td>避免只引用 rule of thumb，並說明 within-subjects 設計與可行性限制。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">方法文獻只保留支撐模型、編碼一致性與樣本數論證的必要來源，避免統計方法喧賓奪主。</p>
+    </section>
+
+    <section id="literature-core">
+      <h2>11. 全部文獻的保留理由與研究對應</h2>
+      <p class="note">本章對應附錄 A 的 23 篇最終文獻，依年份由新到舊排列，說明每篇文獻為何保留、對應研究中的哪一個部分，以及能支撐哪一段論點。文獻保留原則仍以研究主軸為準：語音 agent 介入時機、控制感、認知負荷、中斷感、時機適切性、任務標準化與必要分析方法。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>文獻</th><th>保留理由</th><th>對應研究部分</th><th>支撐的論點</th></tr></thead>
+          <tbody>
+            <tr><td>Liu et al. (2026)</td><td>保留，因其提供 aligned / misaligned proactive support 的比較邏輯。</td><td>第 3 章研究缺口；第 4 章 H2/H3；第 6.2 C4/C5。</td><td>支撐「介入是否與使用者狀態對齊，是區分協助與干擾的關鍵」的論點。</td></tr>
+            <tr><td>Luo et al. (2026)</td><td>保留，因其支撐 mixed-initiative AI、on-demand help 與 user-requested assistance。</td><td>第 4 章 H1；第 6.2 C2；第 9.4 help-seeking effort。</td><td>支撐「user-requested assistance 可維持使用者主導權，但可能增加求助與表達成本」的論點。</td></tr>
+            <tr><td>Li et al. (2025), Satori</td><td>保留，因其支撐 task-state-aware proactive assistant 的概念。</td><td>第 6.2 C4；第 7.4 step transition / high-risk step / active manipulation；第 11 章任務狀態。</td><td>支撐「proactive just-in-time 不是任意主動，而是依任務狀態判斷介入窗口」的論點。</td></tr>
+            <tr><td>Pu et al. (2025), Assistance or disruption</td><td>保留，因其明確指出 proactive AI 可能同時是協助與干擾。</td><td>第 3 章研究缺口；第 4 章 H2/H3；第 6.2 C4/C5。</td><td>支撐「本研究不應被寫成 proactive agent 是否比較好，而應比較何時介入才合適」的論點。</td></tr>
+            <tr><td>Pu et al. (2025), ProMemAssist</td><td>保留，因其連結 timely proactive assistance、working memory 與 just-in-time prompting。</td><td>第 4 章 H2；第 6.2 C4；第 7.5 pilot 檢查；附錄 B 90 秒閱讀後收走食譜。</td><td>支撐「在工作記憶需求較高或高錯誤風險前的及時提示，可能降低負荷與錯誤」的論點。</td></tr>
+            <tr><td>Bahnsen et al. (2024)</td><td>保留，因其處理 tangible task 中斷後恢復，與三明治任務的實體操作場域接近。</td><td>第 9.3 行為指標；第 10 章 resumption time 分析；C5。</td><td>支撐「不合時宜提示可能增加 resumption time，且恢復時間可作為中斷成本行為指標」的論點。</td></tr>
+            <tr><td>Jaber et al. (2024)</td><td>保留，因其直接連結 cooking、complex procedural task 與 context-aware voice interaction。</td><td>第 2 章背景；第 7.1 為什麼使用三明治任務；附錄 B 任務設計原則。</td><td>支撐「料理類任務是研究語音 agent 在複雜程序任務中介入時機的合理場域」的論點。</td></tr>
+            <tr><td>Oh et al. (2024)</td><td>保留，因其直接處理 proactive voice assistants 與 user agency 的張力。</td><td>第 2 章背景；第 4 章 RQ1；第 6.2 C4；第 9.1 perceived control / autonomy。</td><td>支撐「主動語音協助必須尊重使用者 agency，不能只以系統主動性作為設計優點」的論點。</td></tr>
+            <tr><td>Dubiel et al. (2023)</td><td>保留，因其提供 voice-only proactive feedback、solicited / unsolicited feedback 與 appropriateness 的直接對照。</td><td>第 3 章研究缺口；第 4 章 RQ3；第 6.2 C1/C2/C5；第 9.2 timing appropriateness。</td><td>支撐「語音 feedback 的主動性與是否被請求，會影響使用者對時機與干擾的感知」的論點。</td></tr>
+            <tr><td>Hwang et al. (2023)</td><td>保留，因本研究需將文字食譜轉化為短語音提示，並控制提示粒度與資訊量。</td><td>第 2 章背景；第 6.1 提示內容控制；第 7.2 任務步驟與材料控制；附錄 B 90 秒閱讀與 15 步任務。</td><td>支撐「程序性文字指令不能直接照搬成語音，需重新設計為短而可操作的語音提示」的論點。</td></tr>
+            <tr><td>Lakens (2022)</td><td>保留，因正式樣本數需提供合理 justification，而非只依經驗法則。</td><td>第 10 章樣本數；pilot study 規劃。</td><td>支撐「正式研究樣本數應依 pilot、設計限制與分析目標提出論證」的論點。</td></tr>
+            <tr><td>Bates et al. (2015)</td><td>保留，因其提供 linear mixed-effects models 的主要方法依據。</td><td>第 10 章主要主觀連續變項分析。</td><td>支撐「perceived control、NASA-TLX、timing appropriateness 等連續資料可用 LMM 分析」的論點。</td></tr>
+            <tr><td>Barr et al. (2013)</td><td>保留，因本研究為 repeated-measures / within-subjects 設計，需處理受試者與任務版本差異。</td><td>第 6.3 設計型態；第 6.4 counterbalancing；第 10 章 LMM。</td><td>支撐「分析時需納入 participant 與 task version 的 random effects 或等價控制」的論點。</td></tr>
+            <tr><td>Hallgren (2012)</td><td>保留，因本研究依賴影片與事件層級觀察資料，需要一套 inter-rater reliability 報告依據。</td><td>第 10 章影片編碼一致性；附錄 B 錯誤分類與 intervention id。</td><td>支撐「影片事件編碼需進行雙編碼與一致性檢查」的論點。</td></tr>
+            <tr><td>Bolker et al. (2009)</td><td>保留，因錯誤率屬計數資料，可能不適合一般線性模型。</td><td>第 10 章錯誤率分析。</td><td>支撐「error rate 可用 Poisson GLMM 或 negative-binomial GLMM」的論點。</td></tr>
+            <tr><td>Iqbal & Bailey (2008)</td><td>保留，因其支撐 notification timing、interruptibility 與不合時宜通知成本。</td><td>第 4 章 H3；第 6.5 打斷定義；第 9.2 perceived interruption。</td><td>支撐「misaligned intervention 會提高中斷感與任務負荷」的論點。</td></tr>
+            <tr><td>Adamczyk & Bailey (2004)</td><td>保留，因其直接說明中斷成本會隨任務執行時刻而變化。</td><td>第 6.5 介入/沉默/打斷定義；第 7.4 任務狀態；C4/C5。</td><td>支撐「step transition 較適合介入，active manipulation 較可能造成打斷」的論點。</td></tr>
+            <tr><td>Aleven et al. (2003)</td><td>保留，因 C2 user-requested 條件需要解釋使用者主動求助的努力與成本。</td><td>第 4 章 H1；第 6.2 C2；第 9.4 探索性變項。</td><td>支撐「C2 可能提高控制感，但使用者需付出 help-seeking effort」的論點。</td></tr>
+            <tr><td>Jian et al. (2000)</td><td>保留，因 trust / acceptance 雖不是主軸，但仍作為探索性變項需要最少量表來源。</td><td>第 9.4 探索性變項；第 9.5 trust / acceptance 題項。</td><td>支撐「trust 可作為探索性補充，不應取代控制感與認知負荷成為主要依變項」的論點。</td></tr>
+            <tr><td>Ryan & Deci (2000)</td><td>保留，因 autonomy 是 perceived control / agency support 的理論基礎。</td><td>第 4 章 RQ1；第 9.1 perceived control / autonomy；第 9.5 改編題項。</td><td>支撐「控制感不只是使用便利性，而是使用者是否保有自主與主導權」的論點。</td></tr>
+            <tr><td>Dahlbäck et al. (1993)</td><td>保留，因研究需精準控制 agent 何時介入與何時沉默，避免自動偵測準確度混淆 timing manipulation。</td><td>第 8 章實驗流程；第 6.5 Wizard log；C2-C5 介入規則。</td><td>支撐「Wizard-of-Oz 適合作為早期實驗控制介入時機的方法」的論點。</td></tr>
+            <tr><td>Hart & Staveland (1988)</td><td>保留，因 NASA-TLX 是本研究 cognitive load 的主要量測工具。</td><td>第 4 章 RQ2/H2/H3；第 9.1 主要依變項；第 9.5 NASA-TLX 六構面。</td><td>支撐「認知負荷應作為主要依變項，並以 NASA-TLX 六構面測量」的論點。</td></tr>
+            <tr><td>Cohen (1960)</td><td>保留，因錯誤類型、是否打斷、是否修正等影片編碼包含類別判斷。</td><td>第 7.3 錯誤定義；第 10 章影片編碼一致性；附錄 B 錯誤分類表。</td><td>支撐「類別編碼需回報 Cohen's kappa」的論點。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contribution">
+      <h2>12. 預期貢獻</h2>
+      <ul>
+        <li>提出一個聚焦於「介入時機」而非單純 proactive / reactive 優劣的語音 agent 實驗架構。</li>
+        <li>將 perceived control、NASA-TLX、perceived interruption 與 timing appropriateness 分層處理，避免變項主次混淆。</li>
+        <li>把 step transition、high-risk step 與 active manipulation 轉化為可執行的任務狀態定義。</li>
+        <li>為 hands-busy / eyes-free 程序性任務中的語音協助設計提供可操作的沉默規則與介入規則。</li>
+      </ul>
+    </section>
+
+    <section id="limitations">
+      <h2>13. 研究限制與未來研究</h2>
+      <p>三明治任務雖能標準化與降低安全風險，但不代表所有程序性任務，例如高風險維修或專業醫療操作。Wizard-of-Oz 方法能控制介入時機，卻也限制了系統自動偵測能力的外推。改編題項需要 pilot 檢查題意、信度與條件敏感度，正式研究也需謹慎處理錄影、食物過敏與資料保護。</p>
+      <p>未來研究可在自動偵測更成熟後，將任務狀態辨識與語音生成整合到實際系統，並測試不同語音長度、語氣、個人化程度與多輪對話策略。</p>
+    </section>
+
+    <section class="appendix" id="appendix-a">
+      <h2>附錄 A：精簡後最終 APA 文獻表</h2>
+      <p class="note">本版正式保留 23 篇文獻，依年份由新到舊排列；同年份大致依作者姓氏排列。DOI 使用超連結；標示 DOI 待確認或正式引用前需核對者，投稿前需再核實。</p>
+      <ol class="ref-list">
+        <li>Liu, A., Karoui, Y., Draxler, F., Kreuter, F., & Chiossi, F. (2026). Sensing what surveys miss: Understanding and personalizing proactive LLM support by user modeling. <em>CHI 2026</em>. <a href="https://doi.org/10.1145/3772318.3791191">https://doi.org/10.1145/3772318.3791191</a></li>
+        <li>Luo, Y., Caetano, A., Nargund, A. A., Höllerer, T., & Sra, M. (2026). How users perceive mixed-initiative AI: Attitudes toward assistance in problem solving. <em>IUI 2026</em>. <a href="https://doi.org/10.1145/3742413.3789224">https://doi.org/10.1145/3742413.3789224</a></li>
+        <li>Li, C., Wu, G., Chan, G. Y.-Y., Turakhia, D. G., Quispe, S. C., Li, D., Welch, L., Silva, C., & Qian, J. (2025). Satori: Towards proactive AR assistant with belief-desire-intention user modeling. <em>CHI 2025</em>. <a href="https://doi.org/10.1145/3706598.3714188">https://doi.org/10.1145/3706598.3714188</a></li>
+        <li>Pu, K., Lazaro, D., Arawjo, I., Xia, H., Xiao, Z., Grossman, T., & Chen, Y. (2025). Assistance or disruption? Exploring and evaluating the design and trade-offs of proactive AI programming support. <em>CHI 2025</em>. <a href="https://doi.org/10.1145/3706598.3713357">https://doi.org/10.1145/3706598.3713357</a></li>
+        <li>Pu, K., Zhang, T., Sendhilnathan, N., Freitag, S., Sodhi, R., & Jonker, T. R. (2025). ProMemAssist: Exploring timely proactive assistance through working memory modeling in multi-modal wearable devices. <em>UIST 2025</em>. <a href="https://doi.org/10.1145/3746059.3747770">https://doi.org/10.1145/3746059.3747770</a></li>
+        <li>Bahnsen, K. L., Tiemann, L., Plabst, L., & Grundgeiger, T. (2024). Augmented reality cues facilitate task resumption after interruptions in computer-based and tangible tasks. <em>CHI 2024</em>. <a href="https://doi.org/10.1145/3613904.3642666">https://doi.org/10.1145/3613904.3642666</a></li>
+        <li>Jaber, R., Zhong, S., Kuoppamäki, S., Hosseini, A., Gessinger, I., Brumby, D. P., Cowan, B. R., & McMillan, D. (2024). Cooking with agents: Designing context-aware voice interaction for complex tasks. <em>CHI 2024</em>. <a href="https://doi.org/10.1145/3613904.3642183">https://doi.org/10.1145/3613904.3642183</a></li>
+        <li>Oh, J., Kim, W., Kim, S., Im, H., & Lee, S. (2024). Better to ask than assume: Proactive voice assistants' communication strategies that respect user agency in a smart home environment. <em>CHI 2024</em>. <a href="https://doi.org/10.1145/3613904.3642193">https://doi.org/10.1145/3613904.3642193</a></li>
+        <li>Dubiel, M., Bongard-Blanchy, K., Leiva, L. A., & Sergeeva, A. (2023). Are you sure you want to order that?: On appropriateness of voice-only proactive feedback strategies. <em>CUI 2023</em>. <a href="https://doi.org/10.1145/3571884.3604312">https://doi.org/10.1145/3571884.3604312</a></li>
+        <li>Hwang, A., Oza, N., Callison-Burch, C., & Head, A. (2023). Rewriting the script: Adapting text instructions for voice interaction. <em>DIS 2023</em>. <a href="https://doi.org/10.1145/3563657.3596059">https://doi.org/10.1145/3563657.3596059</a></li>
+        <li>Lakens, D. (2022). Sample size justification. <em>Collabra: Psychology, 8</em>(1), 33267. <a href="https://doi.org/10.1525/collabra.33267">https://doi.org/10.1525/collabra.33267</a></li>
+        <li>Bates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting linear mixed-effects models using lme4. <em>Journal of Statistical Software, 67</em>(1), 1-48. <a href="https://doi.org/10.18637/jss.v067.i01">https://doi.org/10.18637/jss.v067.i01</a></li>
+        <li>Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. <em>Journal of Memory and Language, 68</em>(3), 255-278. <a href="https://doi.org/10.1016/j.jml.2012.11.001">https://doi.org/10.1016/j.jml.2012.11.001</a></li>
+        <li>Hallgren, K. A. (2012). Computing inter-rater reliability for observational data: An overview and tutorial. <em>Tutorials in Quantitative Methods for Psychology, 8</em>(1), 23-34. <a href="https://doi.org/10.20982/tqmp.08.1.p023">https://doi.org/10.20982/tqmp.08.1.p023</a></li>
+        <li>Bolker, B. M., Brooks, M. E., Clark, C. J., Geange, S. W., Poulsen, J. R., Stevens, M. H. H., & White, J.-S. S. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. <em>Trends in Ecology & Evolution, 24</em>(3), 127-135. <a href="https://doi.org/10.1016/j.tree.2008.10.008">https://doi.org/10.1016/j.tree.2008.10.008</a></li>
+        <li>Iqbal, S. T., & Bailey, B. P. (2008). Effects of intelligent notification management on users and their tasks. <em>Proceedings of CHI 2008</em>, 93-102. <a href="https://doi.org/10.1145/1357054.1357070">https://doi.org/10.1145/1357054.1357070</a></li>
+        <li>Adamczyk, P. D., & Bailey, B. P. (2004). If not now, when? The effects of interruption at different moments within task execution. <em>Proceedings of CHI 2004</em>, 271-278. <a href="https://doi.org/10.1145/985692.985727">https://doi.org/10.1145/985692.985727</a></li>
+        <li>Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. <em>Review of Educational Research, 73</em>(3), 277-320. <a href="https://doi.org/10.3102/00346543073003277">https://doi.org/10.3102/00346543073003277</a></li>
+        <li>Jian, J.-Y., Bisantz, A. M., & Drury, C. G. (2000). Foundations for an empirically determined scale of trust in automated systems. <em>International Journal of Cognitive Ergonomics, 4</em>(1), 53-71. DOI 待確認。</li>
+        <li>Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. <em>American Psychologist, 55</em>(1), 68-78. <a href="https://doi.org/10.1037/0003-066X.55.1.68">https://doi.org/10.1037/0003-066X.55.1.68</a></li>
+        <li>Dahlbäck, N., Jönsson, A., & Ahrenberg, L. (1993). Wizard of Oz studies: Why and how. <em>Knowledge-Based Systems, 6</em>(4), 258-266. <a href="https://doi.org/10.1016/0950-7051(93)90017-N">https://doi.org/10.1016/0950-7051(93)90017-N</a></li>
+        <li>Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX: Results of empirical and theoretical research. In P. A. Hancock & N. Meshkati (Eds.), <em>Human Mental Workload</em> (pp. 139-183). North-Holland. DOI 待確認。</li>
+        <li>Cohen, J. (1960). A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement, 20</em>(1), 37-46. <a href="https://doi.org/10.1177/001316446002000104">https://doi.org/10.1177/001316446002000104</a></li>
+      </ol>
+    </section>
+
+    <section class="appendix" id="appendix-b">
+      <h2>附錄 B：標準化三明治任務</h2>
+
+      <h3>A. 三明治任務設計原則</h3>
+      <p>三明治任務適合作為 hands-busy procedural task，因為它包含多步驟順序、材料選擇、數量控制、雙手操作與可觀察錯誤；同時比熱食料理安全，適合在實驗室中重複執行。正式任務前讓受試者看食譜 90 秒，開始後收走食譜，以製造合理的記憶與步驟恢復需求；此決策由 voice procedural instruction 與 working-memory / interruption 文獻間接支撐，具體秒數需由 pilot 檢查。</p>
+
+      <h3>B. 標準化材料清單</h3>
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>材料</th><th>數量</th><th>控制說明</th></tr></thead>
+          <tbody>
+            <tr><td>吐司</td><td>2 片</td><td>固定大小與厚度。</td></tr>
+            <tr><td>抹醬</td><td>1 小杯</td><td>每版同量，避免抹醬量造成難度差異。</td></tr>
+            <tr><td>起司</td><td>1 片</td><td>固定形狀與大小。</td></tr>
+            <tr><td>火腿或素火腿</td><td>1 片</td><td>可依飲食限制替換，但同一受試者五條件應維持一致。</td></tr>
+            <tr><td>生菜</td><td>1 片</td><td>保留葉柄方向作為方向/位置控制點。</td></tr>
+            <tr><td>番茄</td><td>2 片</td><td>固定數量，支撐數量錯誤編碼。</td></tr>
+            <tr><td>黃瓜</td><td>3 片</td><td>固定數量，支撐數量錯誤編碼。</td></tr>
+            <tr><td>洋蔥圈</td><td>2 個</td><td>固定數量，支撐數量錯誤編碼。</td></tr>
+            <tr><td>標籤紙或竹籤</td><td>1 支</td><td>作為完成標記。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">所有材料需預先切好，避免刀具與熱源。若受試者有飲食限制，可使用素火腿或替代材料，但替代規則應在五個條件中一致。</p>
+
+      <h3>C. 標準化工具清單</h3>
+      <p>一次性手套、乾淨砧板、塑膠抹刀、小夾子、紙盤、濕紙巾、材料托盤、計時器、俯視攝影機、側面攝影機、預錄語音播放介面。</p>
+
+      <h3>D. 標準化步驟（15 步）</h3>
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>步驟</th><th>標準操作</th><th>可觀察重點</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>戴上手套，確認紙盤在中央。</td><td>任務準備完成。</td></tr>
+            <tr><td>2</td><td>將第一片吐司放在紙盤中央。</td><td>吐司位置。</td></tr>
+            <tr><td>3</td><td>用抹刀在吐司上薄塗抹醬。</td><td>是否使用抹刀與抹醬。</td></tr>
+            <tr><td>4</td><td>放上生菜，葉柄朝左。</td><td>方向/位置錯誤判斷點。</td></tr>
+            <tr><td>5</td><td>放上火腿或素火腿，對齊吐司邊緣。</td><td>材料與位置。</td></tr>
+            <tr><td>6</td><td>放上起司片。</td><td>材料順序。</td></tr>
+            <tr><td>7</td><td>放兩片番茄，左右並排。</td><td>數量與位置。</td></tr>
+            <tr><td>8</td><td>放三片黃瓜，排成一列。</td><td>數量與排列。</td></tr>
+            <tr><td>9</td><td>放兩個洋蔥圈，疊在黃瓜上方。</td><td>數量與位置。</td></tr>
+            <tr><td>10</td><td>在第二片吐司單面薄塗抹醬。</td><td>是否在第二片吐司上抹醬。</td></tr>
+            <tr><td>11</td><td>將第二片吐司以抹醬面朝下蓋上。</td><td>方向與組裝順序。</td></tr>
+            <tr><td>12</td><td>用雙手輕壓三秒，使材料固定。</td><td>是否完成壓合。</td></tr>
+            <tr><td>13</td><td>插上竹籤或貼上完成標籤。</td><td>完成標記。</td></tr>
+            <tr><td>14</td><td>把成品移到完成區。</td><td>完成區位置。</td></tr>
+            <tr><td>15</td><td>口頭說「完成」。</td><td>任務結束時間點。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>E. 錯誤分類表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>錯誤類型</th><th>定義</th><th>記錄方式</th></tr></thead>
+          <tbody>
+            <tr><td>順序錯誤</td><td>材料放置順序與食譜不符。</td><td>每次錯誤 1 分，可修正另記 corrected。</td></tr>
+            <tr><td>數量錯誤</td><td>番茄、黃瓜、洋蔥數量不符。</td><td>依材料記錄。</td></tr>
+            <tr><td>材料錯誤</td><td>拿錯材料或漏材料。</td><td>錯拿、漏放分開記錄。</td></tr>
+            <tr><td>方向/位置錯誤</td><td>明確要求方向或位置未達成。</td><td>例如葉柄方向錯。</td></tr>
+            <tr><td>程序中斷錯誤</td><td>提示後忘記原步驟、重做或跳步。</td><td>連到最近一次 intervention id。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>F-I. 完成、難度與熟悉度控制</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>控制項目</th><th>標準化做法</th><th>研究用途</th></tr></thead>
+          <tbody>
+            <tr><td>正確完成定義</td><td>15 步中關鍵步驟皆完成，總錯誤不超過預定容忍值，且成品可由照片判讀。</td><td>建立一致的任務完成標準。</td></tr>
+            <tr><td>任務版本難度</td><td>五個任務版本固定 15 步、8-9 種材料、2-3 個高錯誤風險步驟。</td><td>避免條件效果被食譜版本難度混淆。</td></tr>
+            <tr><td>Pilot 檢查</td><td>比較各版本平均完成時間、錯誤率與 NASA-TLX；若版本差異超過 10-15%，則重寫步驟。</td><td>校準任務版本等難度。</td></tr>
+            <tr><td>招募排除條件</td><td>排除專業廚師、嚴重食物過敏、無法聽清語音者。</td><td>降低專業經驗、安全與語音接收差異。</td></tr>
+            <tr><td>熟悉度控制</td><td>前測記錄料理頻率、語音助理使用頻率與類似任務熟悉度。</td><td>作為 covariate 或分層平衡依據。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
